@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 320px;
+      background: #0a0f1e;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Segoe UI', -apple-system, sans-serif;
+      padding: 20px;
+    }
+
+    /* ---- Header ---- */
+    .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .popup-logo {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .popup-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .popup-version {
+      font-size: 0.65rem;
+      color: #4b5563;
+      margin-left: auto;
+      font-weight: 600;
+    }
+
+    /* ---- Stats Grid ---- */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-card {
+      background: rgba(30,41,59,0.7);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-number.green { color: #10b981; }
+    .stat-number.red { color: #ef4444; }
+    .stat-number.blue { color: #6366f1; }
+    .stat-number.amber { color: #f59e0b; }
+
+    .stat-label {
+      font-size: 0.65rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* ---- Win Rate Bar ---- */
+    .winrate-section {
+      margin-bottom: 16px;
+    }
+
+    .winrate-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .winrate-label {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .winrate-value {
+      font-size: 0.75rem;
+      color: #818cf8;
+      font-weight: 700;
+    }
+
+    .winrate-bar {
+      height: 8px;
+      background: rgba(239,68,68,0.2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .winrate-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 4px;
+      transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ---- Top Site ---- */
+    .top-site {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-site-emoji { font-size: 1.5rem; }
+
+    .top-site-info {
+      flex: 1;
+    }
+
+    .top-site-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .top-site-label {
+      font-size: 0.65rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .top-site-count {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #ef4444;
+    }
+
+    /* ---- Actions ---- */
+    .popup-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .popup-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-size: 0.8rem;
+      font-family: inherit;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .popup-btn.primary {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+    }
+    .popup-btn.primary:hover {
+      box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+      transform: translateY(-1px);
+    }
+
+    .popup-btn.secondary {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8;
+    }
+    .popup-btn.secondary:hover {
+      background: rgba(255,255,255,0.08);
+      color: #e2e8f0;
+    }
+
+    /* ---- Today Stats ---- */
+    .today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(99,102,241,0.1);
+      color: #a5b4fc;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="popup-header">
+    <div class="popup-logo">🧠</div>
+    <span class="popup-title">Reboot</span>
+    <span class="popup-version">v2.0</span>
+  </div>
+
+  <div class="today-badge" id="today-badge">📅 Hoy: cargando...</div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-number green" id="p-wins">0</span>
+      <span class="stat-label">Victorias</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number red" id="p-losses">0</span>
+      <span class="stat-label">Derrotas</span>
+    </div>
+  </div>
+
+  <div class="winrate-section">
+    <div class="winrate-header">
+      <span class="winrate-label">Win Rate</span>
+      <span class="winrate-value" id="p-winrate">0%</span>
+    </div>
+    <div class="winrate-bar">
+      <div class="winrate-fill" id="p-winrate-bar" style="width: 0%"></div>
+    </div>
+  </div>
+
+  <div class="top-site" id="top-site" style="display:none;">
+    <span class="top-site-emoji" id="top-emoji">🌐</span>
+    <div class="top-site-info">
+      <div class="top-site-name" id="top-name">—</div>
+      <div class="top-site-label">Sitio más visitado</div>
+    </div>
+    <span class="top-site-count" id="top-count">0</span>
+  </div>
+
+  <div class="popup-actions">
+    <button class="popup-btn primary" id="open-dashboard">📊 Dashboard</button>
+    <button class="popup-btn secondary" id="reset-stats">Resetear</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

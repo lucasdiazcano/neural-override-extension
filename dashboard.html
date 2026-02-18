@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reboot — Dashboard</title>
+  <style>
+    /* ============================================================
+       DASHBOARD v2.0 — Full Styles
+       ============================================================ */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0a0f1e;
+      color: #e2e8f0;
+      font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ---- Header ---- */
+    .dash-header {
+      background: linear-gradient(135deg, rgba(30,41,59,0.9), rgba(15,23,42,0.95));
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .dash-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .dash-logo-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .dash-logo-text {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #f1f5f9, #94a3b8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .dash-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dash-nav-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8;
+      padding: 8px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .dash-nav-btn:hover, .dash-nav-btn.active {
+      background: rgba(99,102,241,0.15);
+      color: #818cf8;
+      border-color: rgba(99,102,241,0.3);
+    }
+
+    /* ---- Layout ---- */
+    .dash-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .dash-section {
+      display: none;
+    }
+    .dash-section.active {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* ---- Overview Cards ---- */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .overview-card {
+      background: rgba(30,41,59,0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .overview-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    .overview-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .overview-number.green { color: #10b981; }
+    .overview-number.red { color: #ef4444; }
+    .overview-number.blue { color: #6366f1; }
+    .overview-number.amber { color: #f59e0b; }
+
+    .overview-label {
+      font-size: 0.75rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      font-weight: 600;
+    }
+
+    /* ---- Per-site Breakdown ---- */
+    .site-breakdown {
+      margin-bottom: 36px;
+    }
+
+    .site-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      transition: background 0.2s;
+    }
+    .site-row:hover {
+      background: rgba(30,41,59,0.8);
+    }
+
+    .site-emoji { font-size: 1.5rem; }
+
+    .site-name {
+      font-weight: 600;
+      color: #e2e8f0;
+      min-width: 140px;
+      font-size: 0.9rem;
+    }
+
+    .site-bar-container {
+      flex: 1;
+      height: 28px;
+      background: rgba(0,0,0,0.3);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .site-bar-win {
+      background: linear-gradient(90deg, #10b981, #059669);
+      height: 100%;
+      transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: white;
+      min-width: 0;
+    }
+
+    .site-bar-loss {
+      background: linear-gradient(90deg, #ef4444, #dc2626);
+      height: 100%;
+      transition: width 0.8s cubic-bezier(0.16,1,0.3,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: white;
+      min-width: 0;
+    }
+
+    .site-count {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      font-weight: 600;
+      min-width: 50px;
+      text-align: right;
+    }
+
+    /* ---- Hourly Heatmap ---- */
+    .heatmap-section { margin-bottom: 36px; }
+
+    .heatmap-grid {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 4px;
+    }
+
+    .heatmap-cell {
+      aspect-ratio: 1;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.03);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.6rem;
+      color: #64748b;
+      transition: all 0.3s;
+      position: relative;
+      cursor: default;
+    }
+
+    .heatmap-cell[data-intensity="1"] { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .heatmap-cell[data-intensity="2"] { background: rgba(239,68,68,0.3); color: #fca5a5; }
+    .heatmap-cell[data-intensity="3"] { background: rgba(239,68,68,0.5); color: white; }
+    .heatmap-cell[data-intensity="4"] { background: rgba(239,68,68,0.7); color: white; }
+    .heatmap-cell[data-intensity="5"] { background: rgba(239,68,68,0.9); color: white; font-weight: 700; }
+
+    .heatmap-labels {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .heatmap-label {
+      text-align: center;
+      font-size: 0.6rem;
+      color: #4b5563;
+    }
+
+    .heatmap-legend {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .legend-text { font-size: 0.7rem; color: #64748b; }
+
+    .legend-box {
+      width: 14px; height: 14px;
+      border-radius: 3px;
+    }
+
+    /* ---- Recovery / Recuperación ---- */
+    .recovery-hero {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .recovery-ring-container {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 20px;
+    }
+
+    .recovery-ring-container svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .recovery-ring-bg {
+      fill: none;
+      stroke: rgba(255,255,255,0.04);
+      stroke-width: 10;
+    }
+
+    .recovery-ring-fill {
+      fill: none;
+      stroke: url(#recoveryGrad);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    .recovery-ring-inner {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+
+    .recovery-day-number {
+      font-size: 4rem;
+      font-weight: 900;
+      color: #f1f5f9;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recovery-day-label {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .recovery-phase-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .recovery-phase-name.phase-1 { color: #f87171; }
+    .recovery-phase-name.phase-2 { color: #fbbf24; }
+    .recovery-phase-name.phase-3 { color: #818cf8; }
+    .recovery-phase-name.phase-4 { color: #10b981; }
+
+    .recovery-phase-sub {
+      font-size: 0.95rem;
+      color: #94a3b8;
+    }
+
+    /* Current Phase Card */
+    .recovery-current {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid;
+      transition: all 0.5s;
+    }
+    .recovery-current.phase-1 {
+      background: rgba(239,68,68,0.06);
+      border-color: rgba(239,68,68,0.15);
+    }
+    .recovery-current.phase-2 {
+      background: rgba(251,191,36,0.06);
+      border-color: rgba(251,191,36,0.15);
+    }
+    .recovery-current.phase-3 {
+      background: rgba(99,102,241,0.06);
+      border-color: rgba(99,102,241,0.15);
+    }
+    .recovery-current.phase-4 {
+      background: rgba(16,185,129,0.06);
+      border-color: rgba(16,185,129,0.15);
+    }
+
+    .recovery-current-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .recovery-current-icon { font-size: 1.6rem; }
+
+    .recovery-current-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .recovery-current-bio {
+      color: #cbd5e1;
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .recovery-current-next {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .phase-1 .recovery-current-next { background: rgba(239,68,68,0.1); color: #fca5a5; }
+    .phase-2 .recovery-current-next { background: rgba(251,191,36,0.1); color: #fde68a; }
+    .phase-3 .recovery-current-next { background: rgba(99,102,241,0.1); color: #c4b5fd; }
+    .phase-4 .recovery-current-next { background: rgba(16,185,129,0.1); color: #6ee7b7; }
+
+    /* Milestone Path */
+    .recovery-path {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .recovery-path-line {
+      position: absolute;
+      left: 19px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 2px;
+    }
+
+    .recovery-path-fill {
+      position: absolute;
+      left: 19px;
+      top: 0;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #10b981, #059669);
+      transition: height 1.5s cubic-bezier(0.16,1,0.3,1);
+      box-shadow: 0 0 12px rgba(16,185,129,0.3);
+    }
+
+    .recovery-node {
+      position: relative;
+      padding: 0 0 36px 30px;
+    }
+    .recovery-node:last-child { padding-bottom: 0; }
+
+    .recovery-node-dot {
+      position: absolute;
+      left: -40px;
+      top: 0;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      z-index: 2;
+      transition: all 0.5s;
+    }
+
+    .recovery-node-dot.locked {
+      background: rgba(30,41,59,0.8);
+      border: 2px solid rgba(255,255,255,0.06);
+      filter: grayscale(1) opacity(0.4);
+    }
+
+    .recovery-node-dot.reached {
+      background: rgba(16,185,129,0.2);
+      border: 2px solid #10b981;
+      box-shadow: 0 0 16px rgba(16,185,129,0.25);
+    }
+
+    .recovery-node-dot.current {
+      background: rgba(99,102,241,0.2);
+      border: 2px solid #818cf8;
+      box-shadow: 0 0 20px rgba(99,102,241,0.3);
+      animation: recoveryPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes recoveryPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(99,102,241,0.25); transform: scale(1); }
+      50%      { box-shadow: 0 0 28px rgba(99,102,241,0.45); transform: scale(1.08); }
+    }
+
+    .recovery-node-card {
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: all 0.3s;
+    }
+
+    .recovery-node-card.locked {
+      background: rgba(30,41,59,0.3);
+      border: 1px solid rgba(255,255,255,0.03);
+      opacity: 0.45;
+    }
+
+    .recovery-node-card.reached {
+      background: rgba(16,185,129,0.06);
+      border: 1px solid rgba(16,185,129,0.15);
+    }
+
+    .recovery-node-card.current {
+      background: rgba(99,102,241,0.08);
+      border: 1px solid rgba(99,102,241,0.2);
+      box-shadow: 0 4px 20px rgba(99,102,241,0.08);
+    }
+
+    .recovery-node-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .recovery-node-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+    .recovery-node-card.locked .recovery-node-title { color: #4b5563; }
+
+    .recovery-node-day {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .recovery-node-card.locked .recovery-node-day   { background: rgba(255,255,255,0.03); color: #334155; }
+    .recovery-node-card.reached .recovery-node-day  { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .recovery-node-card.current .recovery-node-day  { background: rgba(99,102,241,0.15); color: #a5b4fc; }
+
+    .recovery-node-desc {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+    .recovery-node-card.locked .recovery-node-desc { color: #334155; }
+
+    .recovery-node-bio {
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.7;
+    }
+    .recovery-node-card.locked .recovery-node-bio { display: none; }
+
+    .recovery-node-check {
+      color: #10b981;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-top: 6px;
+    }
+
+    /* ---- Recovery Phase Notes ---- */
+    .recovery-notes-section {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .recovery-notes-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #a78bfa;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .recovery-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .recovery-note-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(139,92,246,0.06);
+      border-left: 3px solid rgba(139,92,246,0.3);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .recovery-note-text {
+      color: #e2e8f0;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .recovery-note-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .recovery-note-date {
+      color: #4b5563;
+      font-size: 0.65rem;
+      white-space: nowrap;
+    }
+
+    .recovery-note-del {
+      background: none;
+      border: none;
+      color: #4b5563;
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      border-radius: 4px;
+      line-height: 1;
+      transition: all 0.2s;
+    }
+    .recovery-note-del:hover {
+      color: #ef4444;
+      background: rgba(239,68,68,0.1);
+    }
+
+    .recovery-note-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .recovery-note-input {
+      flex: 1;
+      padding: 10px 14px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(139,92,246,0.15);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .recovery-note-input:focus {
+      border-color: rgba(139,92,246,0.4);
+    }
+    .recovery-note-input::placeholder {
+      color: #4b5563;
+    }
+
+    .recovery-note-save {
+      padding: 8px 16px;
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .recovery-note-save:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(139,92,246,0.3);
+    }
+
+    /* Warning */
+    .recovery-warning {
+      max-width: 700px;
+      margin: 0 auto;
+      background: rgba(239,68,68,0.06);
+      border: 1px solid rgba(239,68,68,0.12);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: #fca5a5;
+      line-height: 1.7;
+    }
+
+    .recovery-warning-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+
+    /* Celebration overlay */
+    .recovery-celebration {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .recovery-confetti {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0%   { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .recovery-nodate {
+      text-align: center;
+      padding: 60px 20px;
+      color: #64748b;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .recovery-nodate-btn {
+      display: inline-block;
+      margin-top: 16px;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .recovery-nodate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+    }
+
+    /* ---- Streak Section ---- */
+    .streak-hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .streak-big-number {
+      font-size: 6rem;
+      font-weight: 900;
+      color: #10b981;
+      line-height: 1;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 60px rgba(16,185,129,0.25);
+    }
+
+    .streak-big-label {
+      font-size: 1.1rem;
+      color: #6ee7b7;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .streak-since {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .streak-calendar-wrapper {
+      background: rgba(30,41,59,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 28px;
+      max-width: 420px;
+      margin: 0 auto 36px;
+    }
+
+    .streak-cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .streak-cal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .streak-cal-nav {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #94a3b8;
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .streak-cal-nav:hover {
+      background: rgba(99,102,241,0.15);
+      color: #818cf8;
+    }
+
+    .streak-cal-days-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+
+    .streak-cal-day-name {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #4b5563;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 4px 0;
+    }
+
+    .streak-cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .streak-cal-cell {
+      aspect-ratio: 1;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #4b5563;
+      background: rgba(255,255,255,0.02);
+      transition: all 0.2s;
+    }
+
+    .streak-cal-cell.empty { background: transparent; }
+
+    .streak-cal-cell.streak-day {
+      background: rgba(16,185,129,0.2);
+      color: #6ee7b7;
+    }
+
+    .streak-cal-cell.streak-start {
+      background: rgba(16,185,129,0.35);
+      color: #10b981;
+      box-shadow: inset 0 0 0 2px #10b981;
+    }
+
+    .streak-cal-cell.today {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: white;
+      font-weight: 800;
+      box-shadow: 0 2px 10px rgba(16,185,129,0.3);
+    }
+
+    .streak-cal-cell.future {
+      color: #1e293b;
+    }
+
+    .streak-cal-cell.before-streak {
+      color: #334155;
+    }
+
+    .streak-cal-legend {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .streak-legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: #64748b;
+    }
+
+    .streak-legend-dot {
+      width: 12px; height: 12px;
+      border-radius: 4px;
+    }
+
+    .streak-config {
+      max-width: 420px;
+      margin: 0 auto;
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .streak-config-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .streak-config-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .streak-config-row:last-child { margin-bottom: 0; }
+
+    .streak-config-label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    /* Reset button: deliberately unstyled, default browser button.
+       The ugliness is the point — a visual reminder of how pathetic
+       it would be to press it. */
+    .streak-btn-reset {
+      all: revert;
+      font-size: 11px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    /* ---- Comment Mural ---- */
+    .mural-section { margin-bottom: 36px; }
+
+    .mural-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .mural-card {
+      background: rgba(30,41,59,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      padding: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .mural-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    }
+
+    .mural-text {
+      color: #fde68a;
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .mural-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mural-site {
+      background: rgba(99,102,241,0.12);
+      color: #a5b4fc;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .mural-date {
+      color: #4b5563;
+      font-size: 0.7rem;
+    }
+
+    .mural-empty {
+      text-align: center;
+      color: #4b5563;
+      padding: 40px;
+      font-size: 0.95rem;
+    }
+
+    /* ---- Journal / Diario ---- */
+    .journal-composer {
+      background: rgba(30,41,59,0.6);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .journal-composer-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 16px;
+    }
+
+    .journal-input-title {
+      width: 100%;
+      padding: 14px 18px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #f1f5f9;
+      font-size: 1.3rem;
+      font-weight: 700;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    .journal-input-title:focus {
+      border-color: rgba(139,92,246,0.5);
+    }
+    .journal-input-title::placeholder { color: #4b5563; }
+
+    .journal-textarea {
+      width: 100%;
+      min-height: 180px;
+      padding: 16px 18px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #e2e8f0;
+      font-size: 1.1rem;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+      line-height: 1.7;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    .journal-textarea:focus {
+      border-color: rgba(139,92,246,0.5);
+    }
+    .journal-textarea::placeholder { color: #4b5563; }
+
+    .journal-tags-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .journal-tags-label {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-right: 4px;
+    }
+
+    .journal-tag-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.04);
+      color: #94a3b8;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .journal-tag-btn:hover {
+      background: rgba(99,102,241,0.1);
+      color: #a5b4fc;
+      border-color: rgba(99,102,241,0.25);
+    }
+    .journal-tag-btn.selected {
+      background: rgba(99,102,241,0.2);
+      color: #a5b4fc;
+      border-color: rgba(99,102,241,0.4);
+    }
+
+    .journal-composer-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+
+    .journal-save-btn {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .journal-save-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 18px rgba(139,92,246,0.3);
+    }
+
+    /* Filters */
+    .journal-filters {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .journal-filter-btn {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      color: #64748b;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .journal-filter-btn:hover {
+      background: rgba(255,255,255,0.06);
+      color: #94a3b8;
+    }
+    .journal-filter-btn.active {
+      background: rgba(139,92,246,0.15);
+      color: #c4b5fd;
+      border-color: rgba(139,92,246,0.3);
+    }
+
+    .journal-search {
+      margin-left: auto;
+      padding: 9px 16px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      width: 200px;
+      transition: border-color 0.3s;
+      box-sizing: border-box;
+    }
+    .journal-search:focus { border-color: rgba(139,92,246,0.4); }
+    .journal-search::placeholder { color: #4b5563; }
+
+    /* Entries list */
+    .journal-entries {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .journal-entry {
+      background: rgba(30,41,59,0.55);
+      border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 28px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .journal-entry:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    }
+
+    .journal-entry-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .journal-entry-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.35;
+      flex: 1;
+    }
+
+    .journal-entry-date {
+      font-size: 0.8rem;
+      color: #4b5563;
+      white-space: nowrap;
+      margin-top: 3px;
+    }
+
+    .journal-entry-body {
+      color: #cbd5e1;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+    }
+
+    .journal-entry-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .journal-entry-tag {
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* Tag colors */
+    .tag-reflexiones     { background: rgba(139,92,246,0.15); color: #c4b5fd; }
+    .tag-ideas           { background: rgba(251,191,36,0.15); color: #fde68a; }
+    .tag-planes          { background: rgba(16,185,129,0.15); color: #6ee7b7; }
+    .tag-problemas       { background: rgba(239,68,68,0.15); color: #fca5a5; }
+    .tag-atencion        { background: rgba(236,72,153,0.15); color: #f9a8d4; }
+    .tag-mindfulness     { background: rgba(34,211,238,0.15); color: #67e8f9; }
+    .tag-conciencia      { background: rgba(168,85,247,0.15); color: #d8b4fe; }
+    .tag-programacion    { background: rgba(59,130,246,0.15); color: #93c5fd; }
+    .tag-neurociencias   { background: rgba(244,114,182,0.15); color: #f9a8d4; }
+    .tag-relaciones      { background: rgba(251,146,60,0.15); color: #fdba74; }
+    .tag-psicologia      { background: rgba(45,212,191,0.15); color: #5eead4; }
+
+    .journal-entry-delete {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: none;
+      border: none;
+      color: #334155;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px;
+      border-radius: 6px;
+      transition: all 0.2s;
+      line-height: 1;
+    }
+    .journal-entry-delete:hover {
+      color: #ef4444;
+      background: rgba(239,68,68,0.1);
+    }
+
+    .journal-empty {
+      text-align: center;
+      color: #4b5563;
+      padding: 50px 20px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ---- GitHub Commits Card ---- */
+    .github-section { margin-top: 36px; }
+
+    .github-card {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .github-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .github-header-icon { font-size: 1.3rem; }
+
+    .github-header-text {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .github-streak-compare {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .github-compare-card {
+      flex: 1;
+      min-width: 120px;
+      background: rgba(0,0,0,0.15);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .github-compare-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .github-compare-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .github-commits-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .github-commit {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+
+    .github-commit-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .github-commit-msg {
+      color: #cbd5e1;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .github-commit-date {
+      color: #4b5563;
+      font-size: 0.7rem;
+      white-space: nowrap;
+    }
+
+    .github-empty {
+      color: #4b5563;
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .journal-count {
+      font-size: 0.8rem;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    /* ---- Projects Section ---- */
+    .proj-new-card {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .proj-new-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .proj-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #f1f5f9;
+      font-size: 1rem;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+      transition: border-color 0.3s;
+    }
+    .proj-input:focus, .proj-textarea:focus {
+      border-color: rgba(99,102,241,0.4);
+    }
+
+    .proj-textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      resize: vertical;
+      margin-bottom: 10px;
+      box-sizing: border-box;
+    }
+    .proj-textarea::placeholder, .proj-input::placeholder {
+      color: #4b5563;
+    }
+
+    .proj-new-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .proj-select {
+      padding: 10px 14px;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .proj-btn-add {
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .proj-btn-add:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+    }
+
+    .proj-card {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      transition: border-color 0.3s;
+    }
+    .proj-card:hover { border-color: rgba(99,102,241,0.2); }
+
+    .proj-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 12px;
+    }
+
+    .proj-card-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .proj-card-status {
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+    .proj-status-idea { background: rgba(251,191,36,0.1); color: #fbbf24; }
+    .proj-status-wip { background: rgba(99,102,241,0.1); color: #818cf8; }
+    .proj-status-paused { background: rgba(100,116,139,0.15); color: #94a3b8; }
+    .proj-status-done { background: rgba(16,185,129,0.1); color: #10b981; }
+
+    .proj-card-desc {
+      color: #94a3b8;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .proj-card-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 0.75rem;
+      color: #4b5563;
+    }
+
+    /* Project tasks */
+    .proj-tasks-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .proj-tasks-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .proj-progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 3px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .proj-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6366f1, #10b981);
+      border-radius: 3px;
+      transition: width 0.4s ease;
+    }
+
+    .proj-tasks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .proj-task {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .proj-task:hover { background: rgba(0,0,0,0.2); }
+
+    .proj-task-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      border: 2px solid rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .proj-task-check.done {
+      background: #10b981;
+      border-color: #10b981;
+      color: white;
+    }
+
+    .proj-task-text {
+      color: #cbd5e1;
+      flex: 1;
+    }
+    .proj-task-text.done {
+      text-decoration: line-through;
+      color: #4b5563;
+    }
+
+    .proj-task-del {
+      background: none;
+      border: none;
+      color: #374151;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 2px;
+      opacity: 0;
+      transition: all 0.2s;
+    }
+    .proj-task:hover .proj-task-del { opacity: 1; }
+    .proj-task-del:hover { color: #ef4444; }
+
+    .proj-task-add-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .proj-task-input {
+      flex: 1;
+      padding: 8px 12px;
+      background: rgba(0,0,0,0.15);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+    }
+    .proj-task-input::placeholder { color: #374151; }
+
+    .proj-task-add-btn {
+      padding: 8px 14px;
+      background: rgba(99,102,241,0.15);
+      color: #818cf8;
+      border: 1px solid rgba(99,102,241,0.2);
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .proj-task-add-btn:hover { background: rgba(99,102,241,0.25); }
+
+    /* Project notes */
+    .proj-notes-section { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.04); }
+
+    .proj-notes-title {
+      font-size: 0.78rem; font-weight: 700; color: #f59e0b;
+      text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 10px;
+    }
+
+    .proj-notes-list {
+      display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;
+    }
+
+    .proj-note-item {
+      padding: 10px 14px;
+      background: rgba(245,158,11,0.04);
+      border-left: 3px solid rgba(245,158,11,0.25);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      line-height: 1.5;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .proj-note-date { color: #4b5563; font-size: 0.65rem; white-space: nowrap; }
+    .proj-note-del {
+      background: none; border: none; color: #374151; cursor: pointer;
+      font-size: 0.9rem; opacity: 0; transition: opacity 0.2s;
+    }
+    .proj-note-item:hover .proj-note-del { opacity: 1; }
+    .proj-note-del:hover { color: #ef4444; }
+
+    .proj-note-add-row { display: flex; gap: 8px; }
+
+    .proj-card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .proj-card-del {
+      all: revert;
+      font-size: 11px;
+      color: #666;
+      cursor: pointer;
+    }
+
+    .proj-empty {
+      text-align: center;
+      color: #4b5563;
+      padding: 40px 20px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ---- Settings ---- */
+    .settings-section { margin-bottom: 36px; }
+
+    .settings-group {
+      background: rgba(30,41,59,0.5);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .settings-group-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #818cf8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+    .setting-row:last-child { margin-bottom: 0; }
+
+    .setting-label {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+
+    .setting-desc {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .setting-input {
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #f1f5f9;
+      font-size: 0.85rem;
+      font-family: inherit;
+      outline: none;
+      width: 320px;
+      max-width: 100%;
+      transition: border-color 0.3s;
+    }
+    .setting-input:focus {
+      border-color: rgba(99,102,241,0.5);
+    }
+    .setting-input::placeholder { color: #4b5563; }
+
+    .setting-btn {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .setting-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 15px rgba(99,102,241,0.3);
+    }
+
+    .setting-btn.danger {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+    }
+    .setting-btn.danger:hover {
+      box-shadow: 0 4px 15px rgba(239,68,68,0.3);
+    }
+
+    .save-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #10b981;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 30px rgba(16,185,129,0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16,1,0.3,1);
+      z-index: 1000;
+    }
+    .save-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* ---- Victory Banner ---- */
+    .victory-banner {
+      background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(5,150,105,0.08));
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 32px;
+      animation: bannerIn 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    @keyframes bannerIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .victory-emoji { font-size: 3rem; margin-bottom: 10px; }
+
+    .victory-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #10b981;
+      margin-bottom: 6px;
+    }
+
+    .victory-sub {
+      color: #6ee7b7;
+      font-size: 0.9rem;
+    }
+
+    /* ---- Recent Activity Log ---- */
+    .activity-section { margin-bottom: 36px; }
+
+    .activity-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(30,41,59,0.4);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .activity-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .activity-badge.win {
+      background: rgba(16,185,129,0.15);
+      color: #6ee7b7;
+    }
+    .activity-badge.loss {
+      background: rgba(239,68,68,0.15);
+      color: #fca5a5;
+    }
+
+    .activity-site { color: #e2e8f0; font-weight: 600; font-size: 0.85rem; }
+    .activity-time { color: #64748b; font-size: 0.75rem; margin-left: auto; }
+    .activity-comment { color: #fde68a; font-size: 0.8rem; font-style: italic; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      .dash-header { padding: 16px; flex-direction: column; gap: 12px; }
+      .dash-content { padding: 20px 12px; }
+      .overview-grid { grid-template-columns: repeat(2, 1fr); }
+      .heatmap-grid { grid-template-columns: repeat(12, 1fr); }
+      .heatmap-labels { grid-template-columns: repeat(12, 1fr); }
+      .site-name { min-width: 100px; font-size: 0.8rem; }
+      .setting-input { width: 100%; }
+      .setting-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="dash-header">
+    <div class="dash-logo">
+      <div class="dash-logo-icon">🧠</div>
+      <span class="dash-logo-text">Reboot Dashboard</span>
+    </div>
+    <nav class="dash-nav">
+      <button class="dash-nav-btn active" data-section="overview">Resumen</button>
+      <button class="dash-nav-btn" data-section="recovery">Recuperación</button>
+      <button class="dash-nav-btn" data-section="streak">Racha</button>
+      <button class="dash-nav-btn" data-section="journal">Diario</button>
+      <button class="dash-nav-btn" data-section="mural">Mural</button>
+      <button class="dash-nav-btn" data-section="activity">Actividad</button>
+      <button class="dash-nav-btn" data-section="settings">Ajustes</button>
+      <button class="dash-nav-btn" data-section="projects">Proyectos</button>
+    </nav>
+  </header>
+
+  <main class="dash-content">
+
+    <!-- ---- OVERVIEW SECTION ---- -->
+    <section class="dash-section active" id="sec-overview">
+
+      <!-- Victory banner (shows if redirected from win) -->
+      <div class="victory-banner" id="victory-banner" style="display:none;">
+        <div class="victory-emoji">🎉</div>
+        <div class="victory-title">¡Victoria! Tu corteza prefrontal ganó.</div>
+        <div class="victory-sub">Elegiste ser productivo. Tu cerebro te lo agradece.</div>
+      </div>
+
+      <!-- Overview Stats -->
+      <div class="section-title">📊 Estadísticas Generales</div>
+      <div class="overview-grid">
+        <div class="overview-card">
+          <span class="overview-number green" id="d-wins">0</span>
+          <span class="overview-label">Victorias</span>
+        </div>
+        <div class="overview-card">
+          <span class="overview-number red" id="d-losses">0</span>
+          <span class="overview-label">Derrotas</span>
+        </div>
+        <div class="overview-card">
+          <span class="overview-number blue" id="d-winrate">0%</span>
+          <span class="overview-label">Win Rate</span>
+        </div>
+        <div class="overview-card">
+          <span class="overview-number amber" id="d-streak">0</span>
+          <span class="overview-label">Racha (Días)</span>
+        </div>
+      </div>
+
+      <!-- Per-site Breakdown -->
+      <div class="site-breakdown">
+        <div class="section-title">🌐 Desglose por Sitio</div>
+        <div id="site-breakdown-list"></div>
+      </div>
+
+      <!-- Hourly Heatmap -->
+      <div class="heatmap-section">
+        <div class="section-title">🕐 Actividad por Hora del Día</div>
+        <div class="heatmap-grid" id="heatmap-grid"></div>
+        <div class="heatmap-labels" id="heatmap-labels"></div>
+        <div class="heatmap-legend">
+          <span class="legend-text">Menos</span>
+          <div class="legend-box" style="background: rgba(239,68,68,0.1);"></div>
+          <div class="legend-box" style="background: rgba(239,68,68,0.3);"></div>
+          <div class="legend-box" style="background: rgba(239,68,68,0.5);"></div>
+          <div class="legend-box" style="background: rgba(239,68,68,0.7);"></div>
+          <div class="legend-box" style="background: rgba(239,68,68,0.9);"></div>
+          <span class="legend-text">Más intentos</span>
+        </div>
+      </div>
+
+      <!-- GitHub Commits vs Racha -->
+      <div class="github-section" id="github-section" style="display:none;">
+        <div class="section-title">🐙 GitHub — Disciplina vs Productividad</div>
+        <div class="github-card">
+          <div class="github-streak-compare">
+            <div class="github-compare-card">
+              <span class="github-compare-number" style="color:#10b981;" id="gh-streak-days">0</span>
+              <span class="github-compare-label">Días de racha</span>
+            </div>
+            <div class="github-compare-card">
+              <span class="github-compare-number" style="color:#818cf8;" id="gh-commits-count">0</span>
+              <span class="github-compare-label">Commits (30d)</span>
+            </div>
+            <div class="github-compare-card">
+              <span class="github-compare-number" style="color:#f59e0b;" id="gh-correlation">—</span>
+              <span class="github-compare-label">Correlación</span>
+            </div>
+          </div>
+          <div class="github-header">
+            <span class="github-header-icon">📝</span>
+            <span class="github-header-text">Commits recientes</span>
+          </div>
+          <div class="github-commits-list" id="gh-commits-list">
+            <div class="github-empty">Cargando...</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+    <!-- ---- PROJECTS SECTION ---- -->
+    <section class="dash-section" id="sec-projects">
+      <div class="section-title">🗂️ Mis Proyectos — Centro de Comando</div>
+
+      <!-- New Project Form -->
+      <div class="proj-new-card" id="proj-new-card">
+        <div class="proj-new-header">
+          <span style="font-size:1.1rem;">➕</span>
+          <span style="font-weight:700;color:#f1f5f9;">Nuevo Proyecto</span>
+        </div>
+        <input type="text" class="proj-input" id="proj-new-name" placeholder="Nombre del proyecto" maxlength="80" />
+        <textarea class="proj-textarea" id="proj-new-desc" placeholder="Descripción breve — ¿qué estás construyendo?" maxlength="300" rows="2"></textarea>
+        <div class="proj-new-row">
+          <select class="proj-select" id="proj-new-status">
+            <option value="idea">💡 Idea</option>
+            <option value="wip" selected>🔨 WIP</option>
+            <option value="paused">⏸️ Pausado</option>
+            <option value="done">✅ Terminado</option>
+          </select>
+          <button class="proj-btn-add" id="proj-add-btn">Crear proyecto</button>
+        </div>
+      </div>
+
+      <!-- Projects List -->
+      <div id="projects-list"></div>
+    </section>
+
+    <!-- ---- RECOVERY / RECUPERACIÓN SECTION ---- -->
+    <section class="dash-section" id="sec-recovery">
+
+      <!-- No-date fallback -->
+      <div id="recovery-nodate" class="recovery-nodate" style="display:none;">
+        Necesitás configurar tu fecha de inicio para ver el mapa de recuperación.
+        <br>
+        <button class="recovery-nodate-btn" id="recovery-go-streak">Configurar en Racha</button>
+      </div>
+
+      <!-- Main content (hidden if no date) -->
+      <div id="recovery-main">
+
+        <!-- Hero Ring -->
+        <div class="recovery-hero">
+          <div class="recovery-ring-container">
+            <svg viewBox="0 0 240 240">
+              <defs>
+                <linearGradient id="recoveryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981" />
+                  <stop offset="50%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#8b5cf6" />
+                </linearGradient>
+              </defs>
+              <circle class="recovery-ring-bg" cx="120" cy="120" r="108" />
+              <circle class="recovery-ring-fill" id="recovery-ring" cx="120" cy="120" r="108"
+                stroke-dasharray="678.584" stroke-dashoffset="678.584" />
+            </svg>
+            <div class="recovery-ring-inner">
+              <div class="recovery-day-number" id="recovery-day">0</div>
+              <div class="recovery-day-label">de 90 días</div>
+            </div>
+          </div>
+          <div class="recovery-phase-name" id="recovery-phase-name"></div>
+          <div class="recovery-phase-sub" id="recovery-phase-sub"></div>
+        </div>
+
+        <!-- Current Phase Card -->
+        <div class="recovery-current" id="recovery-current">
+          <div class="recovery-current-header">
+            <span class="recovery-current-icon" id="recovery-current-icon"></span>
+            <span class="recovery-current-title">Lo que está pasando en tu cerebro ahora</span>
+          </div>
+          <div class="recovery-current-bio" id="recovery-current-bio"></div>
+          <div class="recovery-current-next" id="recovery-current-next"></div>
+        </div>
+
+        <!-- Milestone Path -->
+        <div class="section-title" style="max-width:700px;margin:0 auto 24px;">🗺️ Mapa de Recuperación Neurológica</div>
+        <div class="recovery-path" id="recovery-path">
+          <div class="recovery-path-line"></div>
+          <div class="recovery-path-fill" id="recovery-path-fill"></div>
+          <!-- Nodes generated by JS -->
+        </div>
+
+        <!-- Neuroscience of Aversion Card -->
+        <div style="max-width:700px;margin:0 auto 24px;background:linear-gradient(135deg,rgba(139,92,246,0.06),rgba(59,130,246,0.06));border:1px solid rgba(139,92,246,0.15);border-radius:14px;padding:22px;">
+          <div style="font-size:0.8rem;font-weight:700;color:#a78bfa;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">🧠 Por qué sentís rechazo a retroceder</div>
+          <div style="display:flex;flex-direction:column;gap:14px;font-size:0.88rem;color:#cbd5e1;line-height:1.7;">
+            <div><strong style="color:#c4b5fd;">Habénula Lateral (Anti-Recompensa):</strong> Cuando tu cerebro predice un resultado negativo — como perder tu progreso — la habénula envía señales inhibitorias masivas al VTA. Esa caída súbita de dopamina es el "bajón" que sentís. Tu cerebro está simulando la disforia para protegerte.</div>
+            <div><strong style="color:#c4b5fd;">Ínsula Anterior (Aversión Visceral):</strong> La ínsula procesa las sensaciones internas del cuerpo y es sede del asco. Construiste una asociación neuronal entre tu racha y tu bienestar. Imaginar retroceder activa una respuesta de rechazo visceral, como ante algo tóxico.</div>
+            <div><strong style="color:#c4b5fd;">Corteza Cingulada Anterior (Dolor de la Pérdida):</strong> La ACC detecta conflictos entre objetivos y acciones. Perder una racha se procesa en los <em>mismos circuitos que el dolor físico</em>. No es solo un número — es invalidar la reestructuración sináptica que lograste.</div>
+            <div style="color:#818cf8;font-weight:600;font-size:0.85rem;border-top:1px solid rgba(139,92,246,0.1);padding-top:12px;">Ese rechazo es tu habénula disparando ráfagas inhibitorias y tu ínsula generando asco hacia "ceder". Irónicamente, es señal de que tu corteza prefrontal está activa y protegiendo su nueva estructura.</div>
+          </div>
+        </div>
+
+        <!-- Warning -->
+        <div class="recovery-warning">
+          <span class="recovery-warning-icon">⚠️</span>
+          <span>Cualquier episodio de peeking durante estos 90 días actúa como un <strong>reset farmacológico</strong> que estabiliza nuevamente el ΔFosB y retrasa la degradación proteica. La curva de recuperación es <strong>exponencial, no lineal</strong>.</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ---- STREAK SECTION ---- -->
+    <section class="dash-section" id="sec-streak">
+      <div class="streak-hero">
+        <div class="streak-big-number" id="streak-days">0</div>
+        <div class="streak-big-label">Días de disciplina</div>
+        <div class="streak-since" id="streak-since"></div>
+      </div>
+
+      <div class="streak-calendar-wrapper">
+        <div class="streak-cal-header">
+          <button class="streak-cal-nav" id="streak-prev-month">&larr;</button>
+          <span class="streak-cal-title" id="streak-cal-title">Febrero 2026</span>
+          <button class="streak-cal-nav" id="streak-next-month">&rarr;</button>
+        </div>
+        <div class="streak-cal-days-header">
+          <div class="streak-cal-day-name">Lu</div>
+          <div class="streak-cal-day-name">Ma</div>
+          <div class="streak-cal-day-name">Mi</div>
+          <div class="streak-cal-day-name">Ju</div>
+          <div class="streak-cal-day-name">Vi</div>
+          <div class="streak-cal-day-name">Sa</div>
+          <div class="streak-cal-day-name">Do</div>
+        </div>
+        <div class="streak-cal-grid" id="streak-cal-grid"></div>
+        <div class="streak-cal-legend">
+          <div class="streak-legend-item">
+            <div class="streak-legend-dot" style="background:rgba(16,185,129,0.35);box-shadow:inset 0 0 0 2px #10b981;"></div>
+            Inicio
+          </div>
+          <div class="streak-legend-item">
+            <div class="streak-legend-dot" style="background:rgba(16,185,129,0.2);"></div>
+            Días de racha
+          </div>
+          <div class="streak-legend-item">
+            <div class="streak-legend-dot" style="background:linear-gradient(135deg,#10b981,#059669);"></div>
+            Hoy
+          </div>
+        </div>
+      </div>
+
+      <div class="streak-config">
+        <div class="streak-config-title">Configurar racha</div>
+        <div class="streak-config-row">
+          <span class="streak-config-label">Fecha de inicio</span>
+          <input type="date" class="setting-input" id="streak-start-date" style="width:180px;" />
+        </div>
+        <div class="streak-config-row">
+          <span class="streak-config-label" style="color:#4b5563;font-size:0.75rem;">reiniciar racha (desde hoy)</span>
+          <button class="streak-btn-reset" id="streak-reset">reiniciar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---- JOURNAL / DIARIO SECTION ---- -->
+    <section class="dash-section" id="sec-journal">
+      <div class="section-title">📓 Diario Personal</div>
+
+      <!-- Composer -->
+      <div class="journal-composer">
+        <div class="journal-composer-title">Nueva entrada</div>
+        <input type="text" class="journal-input-title" id="journal-title" placeholder="Título del pensamiento..." maxlength="120" />
+        <textarea class="journal-textarea" id="journal-body" placeholder="Escribe tu idea, reflexión, plan o lo que sea que necesites capturar antes de que se escape..."></textarea>
+        <div class="journal-tags-row">
+          <span class="journal-tags-label">Categorías:</span>
+          <button class="journal-tag-btn" data-tag="reflexiones">Reflexiones</button>
+          <button class="journal-tag-btn" data-tag="ideas">Ideas nuevas</button>
+          <button class="journal-tag-btn" data-tag="planes">Planes</button>
+          <button class="journal-tag-btn" data-tag="problemas">Problemas</button>
+          <button class="journal-tag-btn" data-tag="atencion">Atención</button>
+          <button class="journal-tag-btn" data-tag="mindfulness">Mindfulness</button>
+          <button class="journal-tag-btn" data-tag="conciencia">Conciencia</button>
+          <button class="journal-tag-btn" data-tag="programacion">Programación</button>
+          <button class="journal-tag-btn" data-tag="neurociencias">Neurociencias</button>
+          <button class="journal-tag-btn" data-tag="relaciones">Relaciones</button>
+          <button class="journal-tag-btn" data-tag="psicologia">Psicología</button>
+        </div>
+        <div class="journal-composer-actions">
+          <button class="journal-save-btn" id="journal-save">Guardar entrada</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="journal-filters">
+        <button class="journal-filter-btn active" data-filter="all">Todas</button>
+        <button class="journal-filter-btn" data-filter="reflexiones">Reflexiones</button>
+        <button class="journal-filter-btn" data-filter="ideas">Ideas</button>
+        <button class="journal-filter-btn" data-filter="planes">Planes</button>
+        <button class="journal-filter-btn" data-filter="problemas">Problemas</button>
+        <button class="journal-filter-btn" data-filter="atencion">Atención</button>
+        <button class="journal-filter-btn" data-filter="mindfulness">Mindfulness</button>
+        <button class="journal-filter-btn" data-filter="conciencia">Conciencia</button>
+        <button class="journal-filter-btn" data-filter="programacion">Programación</button>
+        <button class="journal-filter-btn" data-filter="neurociencias">Neurociencias</button>
+        <button class="journal-filter-btn" data-filter="relaciones">Relaciones</button>
+        <button class="journal-filter-btn" data-filter="psicologia">Psicología</button>
+        <input type="text" class="journal-search" id="journal-search" placeholder="Buscar..." />
+      </div>
+
+      <!-- Count -->
+      <div class="journal-count" id="journal-count"></div>
+
+      <!-- Entries -->
+      <div class="journal-entries" id="journal-entries"></div>
+    </section>
+
+    <!-- ---- MURAL SECTION ---- -->
+    <section class="dash-section" id="sec-mural">
+      <div class="section-title">💬 Mural de Reflexiones</div>
+      <div class="mural-grid" id="mural-grid"></div>
+    </section>
+
+    <!-- ---- ACTIVITY SECTION ---- -->
+    <section class="dash-section" id="sec-activity">
+      <div class="section-title">📋 Historial de Actividad</div>
+      <div class="activity-list" id="activity-list"></div>
+    </section>
+
+    <!-- ---- SETTINGS SECTION ---- -->
+    <section class="dash-section" id="sec-settings">
+      <div class="section-title">⚙️ Ajustes</div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🤖 Integración IA (Párrafos Psicoeducativos)</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">API Key de Groq</div>
+            <div class="setting-desc">Gratis en console.groq.com — genera párrafos científicos con IA</div>
+          </div>
+          <input type="password" class="setting-input" id="set-api-key" placeholder="gsk_xxxxxxxxxxxxxxx" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🐙 GitHub (Commitment Contract)</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Username de GitHub</div>
+            <div class="setting-desc">Muestra tus commits junto a tu racha — asociación neuronal entre disciplina y productividad</div>
+          </div>
+          <input type="text" class="setting-input" id="set-github-user" placeholder="tu-username" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">🖼️ Personalización Visual</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Imagen de Fondo (URL)</div>
+            <div class="setting-desc">Pega una URL de imagen para el fondo del overlay</div>
+          </div>
+          <input type="url" class="setting-input" id="set-bg-image" placeholder="https://ejemplo.com/imagen.jpg" />
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">O subir imagen desde tu PC</div>
+            <div class="setting-desc">Se guardará localmente como base64 (no sale de tu navegador)</div>
+          </div>
+          <input type="file" accept="image/*" id="set-bg-file" />
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">💾 Datos</div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Guardar cambios</div>
+          </div>
+          <button class="setting-btn" id="save-settings">Guardar Ajustes</button>
+        </div>
+        <div class="setting-row">
+          <div>
+            <div class="setting-label">Resetear todas las estadísticas</div>
+            <div class="setting-desc">Esto borrará todo el historial, comentarios y configuración</div>
+          </div>
+          <button class="setting-btn danger" id="reset-all">Resetear Todo</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="save-toast" id="save-toast">✓ Guardado correctamente</div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

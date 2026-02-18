@@ -1,0 +1,38 @@
+{
+    "manifest_version": 3,
+    "name": "Reboot Friction Layer",
+    "version": "3.0",
+    "description": "Capa de fricción neurocientífica contra la dopamina barata",
+    "permissions": ["storage"],
+    "host_permissions": [
+      "https://api.github.com/*"
+    ],
+    "action": {
+      "default_popup": "popup.html"
+    },
+    "content_scripts": [
+      {
+        "matches": [
+          "*://*.instagram.com/*",
+          "*://*.facebook.com/*",
+          "*://*.tiktok.com/*",
+          "*://*.reddit.com/*",
+          "*://*.deviantart.com/*",
+          "*://*.gumroad.com/*",
+          "*://*.twitter.com/*",
+          "*://*.x.com/*",
+          "*://*.youtube.com/*"
+           ,"*://*.infobae.com/*"
+        ],
+        "js": ["content.js"],
+        "css": ["styles.css"],
+        "run_at": "document_start"
+      }
+    ],
+    "web_accessible_resources": [
+      {
+        "resources": ["dashboard.html"],
+        "matches": ["<all_urls>"]
+      }
+    ]
+}

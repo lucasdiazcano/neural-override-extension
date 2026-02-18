@@ -1,0 +1,431 @@
+/* ============================================================
+   REBOOT FRICTION LAYER v2.0 — Styles
+   ============================================================ */
+
+/* ---- Overlay Base ---- */
+#reboot-friction-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: linear-gradient(135deg, #0a0f1e 0%, #1a1a2e 50%, #16213e 100%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+/* ---- Background Particles ---- */
+.reboot-bg-particles {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.reboot-particle {
+  position: absolute;
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.5), transparent);
+  border-radius: 50%;
+  animation: rebootFloat linear infinite;
+}
+
+@keyframes rebootFloat {
+  0%   { transform: translateY(100vh) scale(1); opacity: 0; }
+  10%  { opacity: 0.4; }
+  90%  { opacity: 0.4; }
+  100% { transform: translateY(-10vh) scale(0.3); opacity: 0; }
+}
+
+/* ---- Main Container ---- */
+.reboot-main-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620px;
+  max-height: 100vh;
+  overflow-y: auto;
+  padding: 24px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+
+.reboot-main-container::-webkit-scrollbar { width: 5px; }
+.reboot-main-container::-webkit-scrollbar-track { background: transparent; }
+.reboot-main-container::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 4px; }
+
+/* ---- Card ---- */
+.reboot-card-v2 {
+  background: rgba(30, 41, 59, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 40px 36px;
+  box-shadow:
+    0 25px 60px -12px rgba(0, 0, 0, 0.7),
+    0 0 80px rgba(239, 68, 68, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: rebootCardIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reboot-card-v2.reboot-victory {
+  animation: rebootVictory 0.6s ease forwards;
+}
+
+@keyframes rebootCardIn {
+  from { opacity: 0; transform: scale(0.92) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes rebootVictory {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.04); box-shadow: 0 0 80px rgba(16, 185, 129, 0.5); border-color: #10b981; }
+  100% { transform: scale(0.95); opacity: 0; }
+}
+
+/* ---- Header ---- */
+.reboot-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.reboot-icon {
+  font-size: 2.5rem;
+  animation: rebootPulse 2s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(239,68,68,0.3));
+}
+
+@keyframes rebootPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+.reboot-site-badge {
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+  padding: 6px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  letter-spacing: 0.5px;
+}
+
+/* ---- Alert Text ---- */
+.reboot-alert-text {
+  color: #ef4444;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 24px 0;
+  text-align: center;
+  text-shadow: 0 0 40px rgba(239, 68, 68, 0.15);
+}
+
+/* ---- Psychoeducation Card ---- */
+.reboot-psycho-card {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 28px;
+}
+
+.reboot-psycho-title {
+  color: #818cf8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  margin-bottom: 10px;
+}
+
+.reboot-psycho-text {
+  color: #c7d2fe;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  text-align: left;
+}
+
+/* ---- Timer Section ---- */
+.reboot-timer-section {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.reboot-timer-ring {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 14px;
+}
+
+.reboot-timer-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.reboot-ring-bg {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.04);
+  stroke-width: 6;
+}
+
+.reboot-ring-progress {
+  fill: none;
+  stroke: #ef4444;
+  stroke-width: 6;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear;
+  filter: drop-shadow(0 0 6px rgba(239,68,68,0.4));
+}
+
+.reboot-timer-text {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.reboot-timer-text span:first-child {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #f1f5f9;
+  font-variant-numeric: tabular-nums;
+}
+
+.reboot-timer-label {
+  font-size: 0.7rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.reboot-timer-desc {
+  color: #94a3b8;
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+/* ---- Site Stats ---- */
+.reboot-site-stats {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-bottom: 24px;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+.reboot-mini-stat { text-align: center; }
+
+.mini-stat-number {
+  display: block;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.mini-stat-number.green { color: #10b981; }
+.mini-stat-number.red   { color: #ef4444; }
+
+.mini-stat-label {
+  font-size: 0.65rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ---- Previous Comments (LOUD & VISIBLE) ---- */
+.reboot-prev-comments {
+  margin-bottom: 24px;
+  padding: 22px 24px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(245, 158, 11, 0.08));
+  border: 2px solid rgba(251, 191, 36, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(251, 191, 36, 0.08), inset 0 0 20px rgba(251, 191, 36, 0.03);
+  animation: rebootCommentsGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes rebootCommentsGlow {
+  0%   { box-shadow: 0 0 20px rgba(251, 191, 36, 0.06), inset 0 0 15px rgba(251, 191, 36, 0.02); }
+  100% { box-shadow: 0 0 35px rgba(251, 191, 36, 0.15), inset 0 0 25px rgba(251, 191, 36, 0.05); }
+}
+
+.prev-comments-title {
+  font-size: 1.05rem;
+  color: #fbbf24;
+  font-weight: 800;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  text-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+}
+
+.prev-comment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border-left: 4px solid #fbbf24;
+  transition: transform 0.2s, background 0.2s;
+}
+.prev-comment-item:last-child { margin-bottom: 0; }
+.prev-comment-item:hover {
+  background: rgba(0, 0, 0, 0.3);
+  transform: translateX(4px);
+}
+
+.prev-comment-text {
+  color: #fef3c7;
+  font-size: 1.15rem;
+  font-style: italic;
+  font-weight: 600;
+  flex: 1;
+  line-height: 1.5;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+}
+
+.prev-comment-date {
+  color: #92702a;
+  font-size: 0.72rem;
+  margin-left: 14px;
+  white-space: nowrap;
+  margin-top: 3px;
+}
+
+/* ---- Comment Input ---- */
+.reboot-comment-section { margin-bottom: 28px; }
+
+.reboot-comment-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+  box-sizing: border-box;
+}
+
+.reboot-comment-input:focus {
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.08);
+}
+
+.reboot-comment-input::placeholder { color: #4b5563; }
+
+/* ---- Buttons ---- */
+.reboot-buttons-v2 {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.reboot-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reboot-btn-win {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+}
+.reboot-btn-win:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(16, 185, 129, 0.35);
+}
+
+.reboot-btn-lose {
+  background: rgba(71, 85, 105, 0.4);
+  color: #64748b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.reboot-btn-lose:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.reboot-btn-lose:not(:disabled) {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  box-shadow: 0 4px 20px rgba(239, 68, 68, 0.25);
+}
+.reboot-btn-lose:not(:disabled):hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.35);
+}
+
+.btn-icon { font-size: 1.1rem; }
+
+/* ---- Reminder ---- */
+.reboot-reminder-v2 {
+  margin-top: 24px;
+  padding: 18px;
+  background: rgba(251, 191, 36, 0.08);
+  border: 1px solid rgba(251, 191, 36, 0.18);
+  border-radius: 14px;
+  align-items: center;
+  gap: 12px;
+  animation: rebootSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reminder-icon { font-size: 1.5rem; }
+
+.reminder-text {
+  color: #fde68a;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  text-align: left;
+}
+
+@keyframes rebootSlideUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- Intention Input Focus ---- */
+#reboot-intention-input:focus {
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.15);
+}
+
+/* ---- Scroll Overlay Animation ---- */
+@keyframes rebootFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .reboot-card-v2 { padding: 28px 20px; }
+  .reboot-alert-text { font-size: 1.2rem; }
+  .reboot-buttons-v2 { flex-direction: column; }
+  .reboot-btn { justify-content: center; width: 100%; }
+  .reboot-site-stats { gap: 16px; }
+}
